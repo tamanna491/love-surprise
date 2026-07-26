@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+overflow:hidden;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff758c,#ff7eb3,#ffc3a0);
+}
+
+.container{
+position:relative;
+z-index:10;
+background:rgba(255,255,255,.18);
+backdrop-filter:blur(10px);
+padding:30px;
+border-radius:25px;
+text-align:center;
+width:90%;
+max-width:700px;
+box-shadow:0 15px 35px rgba(0,0,0,.25);
+}
+
+.photo{
+width:220px;
+height:220px;
+border-radius:50%;
+object-fit:cover;
+border:6px solid white;
+box-shadow:0 0 30px rgba(255,255,255,.8);
+animation:heartbeat 1.8s infinite;
+}
+
+@keyframes heartbeat{
+0%{transform:scale(1);}
+25%{transform:scale(1.08);}
+50%{transform:scale(1);}
+75%{transform:scale(1.08);}
+100%{transform:scale(1);}
+}
+
+h1{
+font-family:"Great Vibes",cursive;
+font-size:55px;
+color:white;
+margin-top:15px;
+}
+
+#typing{
+margin-top:20px;
+font-size:20px;
+line-height:1.8;
+color:white;
+min-height:220px;
+}
+
+button{
+margin-top:20px;
+padding:15px 40px;
+font-size:20px;
+border:none;
+border-radius:50px;
+background:white;
+color:#ff2d55;
+cursor:pointer;
+transition:.3s;
+font-weight:bold;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+#final{
+display:none;
+margin-top:20px;
+font-size:40px;
+color:white;
+animation:pop .8s;
+}
+
+@keyframes pop{
+from{
+transform:scale(.3);
+opacity:0;
+}
+to{
+transform:scale(1);
+opacity:1;
+}
+}
+
+.heart{
+position:absolute;
+bottom:-40px;
+color:#ff2d55;
+animation:float linear infinite;
+pointer-events:none;
+}
+
+@keyframes float{
+0%{
+transform:translateY(0) scale(.4);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(-120vh) scale(1.5);
+opacity:0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+<img src="photo.jpg" class="photo">
+
+<h1>For My Love ❤️</h1>
+
+<div id="typing"></div>
+
+<button onclick="startSurprise()">Open My Surprise ❤️</button>
+
+<div id="final">
+💖 I Love You Forever 💖
+</div>
+
+</div>
+
+<script>
+
+const message=`Dear Love ❤️
+
+Thank you for always treating me with so much love, care, and kindness.
+
+Every little thing you do makes me feel special, safe, and deeply loved.
+
+I'm truly grateful for every hug, every smile, every moment, and every memory we've shared together.
+
+You are my biggest happiness, my peace, and my favorite person.
+
+Thank you for making me feel like the luckiest girl in the world.
+
+I promise to cherish every moment with you.
+
+I Love You More Than Words Can Say ❤️`;
+
+let index=0;
+
+function typeWriter(){
+
+if(index<message.length){
+
+document.getElementById("typing").innerHTML+=message.charAt(index);
+
+index++;
+
+setTimeout(typeWriter,40);
+
+}
+
+}
+
+function startSurprise(){
+
+document.querySelector("button").style.display="none";
+
+document.getElementById("music").play();
+
+typeWriter();
+
+for(let i=0;i<120;i++){
+
+setTimeout(createHeart,i*120);
+
+}
+
+setTimeout(()=>{
+
+document.getElementById("final").style.display="block";
+
+},17000);
+
+}
+
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(20+Math.random()*35)+"px";
+
+heart.style.animationDuration=(5+Math.random()*5)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+
+heart.remove();
+
+},10000);
+
+}
+
+setInterval(createHeart,250);
+
+</script>
+
+</body>
+</html>
